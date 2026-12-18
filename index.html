@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广州车机协同配送 | 路线与实验</title>
+<style>body{background:#f2f6f6;color:#102c42;font:17px/1.75 system-ui;margin:auto;max-width:960px;padding:4vw}header{color:#006d77;font-weight:bold;letter-spacing:.12em}h1{font-size:clamp(28px,5vw,50px);line-height:1.2}img{width:100%;border-radius:12px}a{color:#006d77}nav a,button{display:inline-block;padding:10px 16px;border:none;border-radius:8px;background:#006d77;color:white;text-decoration:none;cursor:pointer;font:inherit;margin:4px}button[aria-pressed=false]{background:white;color:#006d77}output{display:block;font-weight:bold;padding:14px 0}section{margin:42px 0}footer{font-size:14px}</style>
+<header>GUANGZHOU　/　ROUTING LAB</header><h1>货车和无人机在哪里会合？</h1>
+<p>广州真实路网 · 模拟订单 · 多标签动态规划与自适应大邻域搜索</p>
+<nav><a href="车机协同配送_模型与实验.html">交互推演与模型详解 →</a><a href="https://github.com/hjc-creator/truck-drone-routing">查看源码</a></nav>
+<section><h2>一次放飞能省多少？</h2><p>算例 15000 的三个订单。货车从客户 2 放飞无人机，无人机为客户 4 送件，双方在客户 1 会合。实线为货车路线，虚线为无人机航线。</p>
+<img src="assets/route.png" alt="广州路网协同方案">
+<button aria-pressed="true">车机协同</button><button aria-pressed="false">纯货车</button>
+<output aria-live="polite"></output></section>
+<section><h2>搜索预算会改变结论</h2><p>在 27 个算例中，固定 3,000 次路线评价请求时，改进算法较标准 ALNS 平均节省 0.59%。固定 5 秒 CPU 时间时，成本反而高 0.30%。两项差异经多重校正后均未达到 5% 显著性水平。</p>
+<img src="assets/bench.png" alt="四种方法的平均成本轨迹和固定请求次数下的改进率"><a download href="results/summary.csv">下载对比数据</a></section>
+<footer>独立仿真研究 · 路网 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</footer>
+<script>const buttons=document.querySelectorAll('button');function show(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelector('output').textContent=['协同方案 · 133.59 元 · 51 分 48 秒 · 比纯货车节省 3.42%','纯货车 · 138.33 元 · 56 分 43 秒 · 顺序为仓库 → 2 → 4 → 1 → 仓库'][i]}buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)</script></html>
